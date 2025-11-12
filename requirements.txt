@@ -1,0 +1,9 @@
+streamlit
+plotly
+matplotlib
+langchain
+langchain-openai
+langchain-community
+python-dotenv
+weaviate-client
+twilio
