@@ -1,4 +1,9 @@
 # agri_brain_frontend.py
+import requests
+from PIL import Image
+from io import BytesIO
+import os
+from dotenv import load_dotenv
 
 import streamlit as st
 import plotly.graph_objects as go
@@ -11,6 +16,7 @@ import time
 import streamlit.components.v1 as components
 from serial.tools import list_ports
 
+load_dotenv()
 # ---------------------
 # PAGE CONFIGURATION
 # ---------------------
@@ -555,3 +561,18 @@ fig2.add_trace(go.Scatter(x=time_data, y=moisture_data, mode='lines+markers', na
 fig2.add_trace(go.Scatter(x=time_data, y=temp_data, mode='lines+markers', name='Temperature (°C)'))
 fig2.update_layout(title="📈 7-Day Sensor Trend", xaxis_title="Date", yaxis_title="Reading")
 st.plotly_chart(fig2, use_container_width=True)
+
+
+
+
+
+# ==========================================
+# PLANT HEALTH ANALYSIS - SESAME LEAF MODEL
+# ==========================================
+
+
+st.markdown("---")
+st.subheader("🌿 AgriBrain AI Tools")
+
+if st.button("🌱 Open Plant Health Analysis", type="primary"):
+    st.switch_page("pages/2_Plant_Health.py")
